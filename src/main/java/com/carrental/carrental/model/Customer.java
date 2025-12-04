@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -24,4 +25,13 @@ public class Customer {
     private String lastName;
     private String email;
     private String phoneNumber;
+
+    public Customer(Long id, String name, String lastName, String email, String phoneNumber) {
+        this.id = id;
+        this.name = name;
+        this.lastName = lastName;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.bookings = new ArrayList<>();
+    }
 }

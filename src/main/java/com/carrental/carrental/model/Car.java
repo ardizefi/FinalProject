@@ -32,4 +32,19 @@ public class Car {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    public Car(Long id, String color, String brand, String model, int year,
+               double price, String transmission, String fuelType, Status status) {
+
+        this.id = id;
+        this.color = color;
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+        this.price = price;
+        this.transmission = transmission;
+        this.fuelType = fuelType;
+        this.status = status;
+    }
+
+
 }
