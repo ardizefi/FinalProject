@@ -30,11 +30,11 @@ public class CarDTO {
         @Positive(message = "Price must be greater than zero")
         private double price;
 
-        @NotBlank(message = "License plate is required")
-        @Size(min = 3, message = "License plate must have at least 3 characters")
-        private String licensePlate;
+        private String transmission;
+        private String fuelType;
 
-        @NotNull(message = "Status is required")
+
+    @NotNull(message = "Status is required")
         private Status status;
 
  }

@@ -1,6 +1,5 @@
 package com.carrental.carrental.model;
 
 public enum Status {
-    AVAILABLE, RENTED, MAINTENANCE
-
+    PENDING, CONFIRMED, CANCELLED
 }

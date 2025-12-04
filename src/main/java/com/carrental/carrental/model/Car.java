@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -16,12 +18,16 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @OneToMany(mappedBy = "car")
+    private List<Booking> bookings;
+
     private String brand;
     private String model;
     private String color;
     private int year;
     private double price;
-    private String licensePlate;
+    private String transmission;
+    private String fuelType;
 
     @Enumerated(EnumType.STRING)
     private Status status;

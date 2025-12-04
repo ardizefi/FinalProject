@@ -20,10 +20,10 @@ public class CarServiceImpl implements CarService {
     }
     @Override
     public CarDTO createCar(CarDTO carDTO) {
-        Car car = new Car(carDTO.getId() , carDTO.getColor(), carDTO.getBrand(), carDTO.getModel(), carDTO.getYear(), carDTO.getPrice(), carDTO.getLicensePlate(),carDTO.getStatus());
+        Car car = new Car(carDTO.getId() , carDTO.getColor(), carDTO.getBrand(), carDTO.getModel(), carDTO.getYear(), carDTO.getPrice(), carDTO.getTransmission(), carDTO.getFuelType(),carDTO.getStatus());
         Car saved = carRepository.save(car);
 
-        return new CarDTO(saved.getId(), saved.getBrand(), saved.getModel(), saved.getColor(), saved.getYear() , saved.getPrice(), saved.getLicensePlate(), saved.getStatus());
+        return new CarDTO(saved.getId(), saved.getBrand(), saved.getModel(), saved.getColor(), saved.getYear() , saved.getPrice(), saved.getTransmission(), saved.getFuelType(), saved.getStatus());
     }
     @Override
     public CarDTO updateCar(Long id, CarDTO carDTO){
@@ -35,11 +35,12 @@ public class CarServiceImpl implements CarService {
         existing.setColor(carDTO.getColor());
         existing.setYear(carDTO.getYear());
         existing.setPrice(carDTO.getPrice());
-        existing.setLicensePlate(carDTO.getLicensePlate());
+        existing.setTransmission(carDTO.getTransmission());
+        existing.setFuelType(carDTO.getFuelType());
         existing.setStatus(carDTO.getStatus());
 
         Car updated = carRepository.save(existing);
-        return new CarDTO (updated.getId(), updated.getBrand(), updated.getModel(), updated.getColor(), updated.getYear(), updated.getPrice(), updated.getLicensePlate(), updated.getStatus());
+        return new CarDTO (updated.getId(), updated.getBrand(), updated.getModel(), updated.getColor(), updated.getYear(), updated.getPrice(), updated.getTransmission(), carDTO.getFuelType(), updated.getStatus());
     }
     @Override
     public void deleteCar(Long id){
@@ -51,7 +52,7 @@ public class CarServiceImpl implements CarService {
     @Override
     public List<CarDTO> getAllCars() {
         return carRepository.findAll().stream()
-                .map(car -> new CarDTO(car.getId(),car.getBrand(), car.getModel(), car.getColor(), car.getYear(), car.getPrice(), car.getLicensePlate(), car.getStatus()))
+                .map(car -> new CarDTO(car.getId(),car.getBrand(), car.getModel(), car.getColor(), car.getYear(), car.getPrice(), car.getTransmission(), car.getFuelType(), car.getStatus()))
                 .collect(Collectors.toList());
 
     }
@@ -61,7 +62,7 @@ public class CarServiceImpl implements CarService {
     public CarDTO getCarById(Long id){
         Car c = carRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Car not found"));
-        return new CarDTO(c.getId(),c.getBrand(), c.getModel(), c.getColor(), c.getYear(), c.getPrice(), c.getLicensePlate(), c.getStatus());
+        return new CarDTO(c.getId(),c.getBrand(), c.getModel(), c.getColor(), c.getYear(), c.getPrice(), c.getTransmission(), c.getFuelType(), c.getStatus());
 
     }
 
